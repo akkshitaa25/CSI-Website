@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSI VIT Chennai — Computer Society of India Student Chapter</title>
+  <meta name="description" content="Computer Society of India, VIT Chennai Student Chapter — Learn, Build, Collaborate.">
+  <meta name="theme-color" content="#03060c">
+  <link id="csi-favicon" rel="icon" type="image/webp" href="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+  <div id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <img data-csi-logo="true" alt="" class="boot-logo" width="92" height="92">
+      <div class="boot-bar"><i></i></div>
+      <span class="boot-label">CSI · VIT CHENNAI</span>
+    </div>
+  </div>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="CSI VIT Chennai Student Chapter — Home">
+        <img data-csi-logo="true" alt="CSI VIT Chennai emblem" class="brand-logo-img" width="42" height="42">
+        <span class="brand-text">
+          <span class="brand-name">CSI VIT Chennai</span>
+          <span class="brand-sub">Student Chapter</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Window navigation">
+        <ul class="nav-list" id="nav-list">
+          <li class="nav-pill-track" aria-hidden="true"><span class="nav-pill-bg" id="nav-pill-bg"></span></li>
+          <li><a class="nav-link is-active" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="team.html">Team</a></li>
+          <li><a class="nav-link" href="events.html">Events</a></li>
+          <li><a class="nav-link" href="projects.html">Projects</a></li>
+          <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="window-stage" class="window-stage">
+    <div class="tech-ambient-backdrop" id="tech-ambient-backdrop" aria-hidden="true">
+      <div class="tech-grid-plane"></div>
+      <div class="tech-scan-line"></div>
+      <canvas id="tech-bg-canvas" class="tech-bg-canvas"></canvas>
+    </div>
+    <div class="transition-meniscus" id="transition-meniscus" aria-hidden="true">
+      <div class="meniscus-glaze"></div>
+      <div class="meniscus-edge"></div>
+    </div>
+    <section id="win-intro" class="app-window is-active" data-window="intro" aria-labelledby="hero-headline" aria-hidden="false">
+      <div class="hero-liquid-stage" aria-hidden="true">
+        <canvas id="hero-liquid-canvas" class="hero-liquid-canvas"></canvas>
+        <div class="hero-fallback-surface" id="hero-fallback-surface"></div>
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="window-scroll-area hero-scroll-area">
+        <div class="container hero-content">
+          <div class="hero-grid">
+            <div class="hero-editorial stagger-item" style="--stagger: 0;">
+
+              <div class="hero-chapter-pill">
+                <span class="hero-live-dot" aria-hidden="true"></span>
+                <span>CSI VIT CHENNAI</span>
+                <span class="hero-pill-divider">/</span>
+                <span class="hero-pill-muted">STUDENT CHAPTER</span>
+              </div>
+
+              <h1 id="hero-headline" class="hero-headline">
+                Engineering<br><span class="hero-headline-accent">the Unseen.</span>
+              </h1>
+
+              <div class="hero-command-line" aria-label="Learn, build and collaborate">
+                <span class="hero-command-prompt">&gt;</span>
+                <span id="hero-typed-line" data-phrases="learn && build && collaborate|ideas && code && create|curiosity && creativity && community">learn && build && collaborate</span>
+                <span class="hero-command-caret" aria-hidden="true"></span>
+              </div>
+
+              <p class="hero-description">
+                A student-led computing community at VIT Chennai where learners, builders, and designers come together to learn, build, and collaborate.
+              </p>
+
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="about.html">
+                  Explore the Chapter
+                  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+                    <path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <a class="btn btn-secondary" href="projects.html">
+                  View Projects
+                </a>
+              </div>
+            </div>
+
+            <aside class="hero-identity stagger-item" style="--stagger: 1;" aria-label="Computer Society of India identity">
+              <div class="identity-orbit identity-orbit-outer"></div>
+              <div class="identity-orbit identity-orbit-inner"></div>
+              <div class="identity-logo-shell">
+                <span class="identity-cross identity-cross-h"></span>
+                <span class="identity-cross identity-cross-v"></span>
+                <img data-csi-logo="true" alt="Computer Society of India logo" class="identity-logo">
+              </div>
+              <div class="identity-domain-orbit" aria-label="Technology areas">
+                <span class="domain-chip domain-chip-web">WEB</span>
+                <span class="domain-chip domain-chip-ai">AI / ML</span>
+                <span class="domain-chip domain-chip-cloud">CLOUD</span>
+                <span class="domain-chip domain-chip-cyber">CYBER</span>
+                <span class="domain-chip domain-chip-iot">IoT</span>
+                <span class="domain-chip domain-chip-design">DESIGN</span>
+              </div>
+
+              <div class="hero-float-terminal" aria-hidden="true">
+                <div class="float-terminal-top"><span><i></i><i></i><i></i></span><small>CSI / LAB</small></div>
+                <div class="float-terminal-code"><b>const</b> ideas = <em>"limitless"</em>;</div>
+                <div class="float-terminal-code"><b>build</b>(ideas)<span class="terminal-cursor">_</span></div>
+                <div class="float-terminal-status"><span></span> SYSTEMS IN MOTION</div>
+              </div>
+
+              <p class="identity-kicker">VIT CHENNAI · STUDENT CHAPTER</p>
+              <h2 class="identity-fullform">Computer Society<br><span>of India</span></h2>
+              <div class="identity-rule"><i></i></div>
+            </aside>
+          </div>
+
+          <div class="hero-marquee" aria-label="CSI activities">
+            <div class="hero-marquee-track">
+              <span>LEARN</span><i>✳</i><span>BUILD</span><i>✳</i><span>COLLABORATE</span><i>✳</i><span>HACKATHONS</span><i>✳</i><span>WORKSHOPS</span><i>✳</i><span>OPEN SOURCE</span><i>✳</i>
+              <span>LEARN</span><i>✳</i><span>BUILD</span><i>✳</i><span>COLLABORATE</span><i>✳</i><span>HACKATHONS</span><i>✳</i><span>WORKSHOPS</span><i>✳</i><span>OPEN SOURCE</span><i>✳</i>
+            </div>
+          </div>
+
+          <footer class="csi-unified-footer" aria-label="CSI VIT Chennai footer">
+  <span>Learn · Build · Collaborate</span>
+  <a class="footer-next-link" href="about.html">Next: About →</a>
+</footer>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/home.js" defer></script>
+</body>
+</html>
