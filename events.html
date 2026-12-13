@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — CSI VIT Chennai</title>
+  <meta name="description" content="Past highlights and upcoming events from CSI VIT Chennai.">
+  <meta name="theme-color" content="#03060c">
+  <link id="csi-favicon" rel="icon" type="image/webp" href="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <style>
+    body.is-tech-view .tech-ambient-backdrop { opacity: 1; }
+    .tech-window { background: transparent; }
+    .window-body { width: min(100%, 1120px); padding-top: clamp(26px, 5vh, 54px); padding-bottom: 28px; }
+    .window-scroll-area { scrollbar-gutter: stable; }
+    .panel-header { max-width: 780px; margin-bottom: clamp(18px, 2.8vh, 28px) !important; }
+    .panel-eyebrow { gap: 10px; margin-bottom: 12px; }
+    .panel-title { font-size: clamp(2.1rem, 5vw, 3.65rem); letter-spacing: -.055em; line-height: 1.02; margin-bottom: 12px; }
+    .panel-title::after { content: ''; display: block; width: 76px; height: 3px; margin-top: 16px; border-radius: 4px; background: linear-gradient(90deg, var(--accent-ice), var(--accent-teal), transparent); box-shadow: 0 0 18px rgba(var(--accent-cyan-rgb), .38); }
+    .panel-lead { max-width: 680px; font-size: clamp(.96rem, 1.25vw, 1.08rem); line-height: 1.8; }
+
+    .events-intro { max-width: 760px; margin-bottom: clamp(24px, 4vh, 38px) !important; }
+    .events-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .8fr); gap: 22px; align-items: stretch; }
+    .event-feature, .upcoming-card { position: relative; overflow: hidden; border-radius: 24px; padding: clamp(22px, 3vw, 34px); min-height: 100%; }
+    .event-feature { background: radial-gradient(90% 70% at 100% 0%, rgba(var(--accent-cyan-rgb), .16), transparent 65%), linear-gradient(145deg, rgba(9,21,37,.96), rgba(4,10,20,.94)); }
+    .upcoming-card { display:flex; flex-direction:column; justify-content:space-between; background: radial-gradient(80% 65% at 100% 0%, rgba(var(--accent-teal-rgb), .18), transparent 70%), linear-gradient(145deg, rgba(7,24,31,.96), rgba(4,10,20,.95)); }
+    .event-topline { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; }
+    .event-kicker, .event-status { font: 500 .7rem 'JetBrains Mono', monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ice); }
+    .event-status { border:1px solid rgba(var(--accent-teal-rgb),.35); border-radius:999px; padding:7px 11px; color:var(--accent-teal); }
+    .event-title { font:700 clamp(1.8rem,3.2vw,2.65rem)/1.05 'Space Grotesk',sans-serif; letter-spacing:-.05em; margin:0 0 10px; }
+    .event-subtitle { color:var(--accent-ice); font-size:.94rem; margin:0 0 18px; }
+    .event-summary { max-width:60ch; color:var(--text-muted); line-height:1.75; font-size:.94rem; }
+    .event-meta { display:flex; flex-wrap:wrap; gap:9px; margin:22px 0; }
+    .event-chip { border:1px solid rgba(155,204,224,.16); background:rgba(255,255,255,.035); border-radius:999px; padding:8px 12px; font-size:.78rem; color:var(--text-soft); }
+    .event-highlights { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:24px; }
+    .event-highlight { border:1px solid rgba(155,204,224,.13); background:rgba(255,255,255,.035); border-radius:15px; padding:14px 15px; }
+    .event-highlight strong { display:block; color:var(--accent-ice); font:600 1.2rem 'Space Grotesk',sans-serif; margin-bottom:4px; }
+    .event-highlight span { color:var(--text-muted); font-size:.78rem; line-height:1.45; }
+    .event-winners { border-top:1px solid rgba(155,204,224,.14); margin-top:23px; padding-top:18px; display:grid; gap:10px; }
+    .winner-row { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:.87rem; }
+    .winner-row span:first-child { color:var(--text-muted); }
+    .winner-row strong { color:var(--text-primary); font-weight:600; text-align:right; }
+    .upcoming-orbit { width:min(100%,230px); aspect-ratio:1; border-radius:50%; margin:22px auto 28px; display:grid; place-items:center; position:relative; border:1px solid rgba(var(--accent-teal-rgb),.28); box-shadow:0 0 55px rgba(var(--accent-teal-rgb),.10), inset 0 0 38px rgba(var(--accent-cyan-rgb),.07); }
+    .upcoming-orbit::before,.upcoming-orbit::after { content:''; position:absolute; inset:13%; border:1px dashed rgba(var(--accent-ice-rgb),.23); border-radius:50%; animation:eventOrbit 18s linear infinite; }
+    .upcoming-orbit::after { inset:27%; animation-direction:reverse; animation-duration:13s; }
+    .orbit-core { width:44%; aspect-ratio:1; display:grid; place-items:center; border-radius:50%; background:radial-gradient(circle,rgba(var(--accent-teal-rgb),.23),rgba(4,10,20,.8)); border:1px solid rgba(var(--accent-teal-rgb),.38); color:var(--accent-ice); font:600 .8rem 'JetBrains Mono',monospace; letter-spacing:.16em; box-shadow:0 0 35px rgba(var(--accent-teal-rgb),.16); }
+    @keyframes eventOrbit { to { transform:rotate(360deg); } }
+    .upcoming-title { font:700 clamp(1.65rem,2.6vw,2.2rem)/1.1 'Space Grotesk',sans-serif; letter-spacing:-.045em; margin:0 0 12px; }
+    .upcoming-copy { color:var(--text-muted); line-height:1.75; font-size:.93rem; }
+    .upcoming-foot { margin-top:24px; padding-top:16px; border-top:1px solid rgba(155,204,224,.14); color:var(--accent-teal); font:500 .72rem 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+    .events-footer { margin-top:30px; }
+    .tech-card { backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .page-enter .panel-header,.page-enter .events-layout,.page-enter .site-footer-strip { animation:aboutRise .72s cubic-bezier(.2,.75,.25,1) both; }
+    .page-enter .events-layout { animation-delay:.12s; }
+    .page-enter .site-footer-strip { animation-delay:.24s; }
+    @keyframes aboutRise { from {opacity:0;transform:translateY(22px);filter:blur(5px)} to {opacity:1;transform:translateY(0);filter:blur(0)} }
+    .transition-meniscus { pointer-events:none; }
+    @media(max-width:820px) { .events-layout { grid-template-columns:1fr; } .upcoming-card { min-height:420px; } }
+    @media(max-width:560px) { .window-body {padding-inline:18px} .events-layout {gap:15px} .event-feature,.upcoming-card {padding:21px;border-radius:20px} .event-highlights {gap:8px} .event-highlight {padding:12px} .winner-row {align-items:flex-start} .site-footer-strip {align-items:flex-start} .footer-actions {width:100%;justify-content:space-between} }
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  
+    /* Shared page-heading scale: About and Events use the same visual hierarchy. */
+    .panel-title {
+      font-size: clamp(2.1rem, 5vw, 3.65rem) !important;
+      line-height: 1.02;
+      letter-spacing: -.055em;
+      font-weight: 700;
+    }
+    @media (max-width: 560px) {
+      .panel-title { font-size: clamp(1.85rem, 8vw, 2.65rem) !important; }
+    }
+
+</style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Events — CSI VIT Chennai">
+  <meta property="og:description" content="Workshops, hackathons and talks by CSI VIT Chennai.">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/enhance.css">
+</head>
+<body class="is-tech-view page-enter" data-active-window="events">
+  <a class="sr-only" href="#title-events">Skip to Events content</a>
+  <header class="site-header csi-hd" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="CSI VIT Chennai Student Chapter — Home">
+        <img data-csi-logo="true" src="assets/img/csi-logo.webp" alt="CSI VIT Chennai emblem" class="brand-logo-img" width="42" height="42">
+        <span class="brand-text"><span class="brand-name">CSI VIT Chennai</span><span class="brand-sub">Student Chapter</span></span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu"><span class="nav-toggle-line"></span><span class="nav-toggle-line"></span></button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="team.html">Team</a></li>
+          <li><a class="nav-link is-active" href="events.html" aria-current="page">Events</a></li>
+          <li><a class="nav-link" href="projects.html">Projects</a></li>
+          <li><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li><a class="nav-link nav-cta" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="window-stage" class="window-stage">
+    <div class="about-page-glow" id="about-page-glow" aria-hidden="true"></div>
+    <div class="tech-ambient-backdrop" id="tech-ambient-backdrop" aria-hidden="true"><div class="tech-grid-plane"></div><div class="tech-scan-line"></div><canvas id="tech-bg-canvas" class="tech-bg-canvas"></canvas></div>
+<div class="transition-meniscus" id="transition-meniscus" aria-hidden="true"><div class="meniscus-glaze"></div><div class="meniscus-edge"></div></div>
+    <section aria-hidden="false" aria-labelledby="title-events" class="app-window tech-window is-active" data-window="events" id="win-events">
+  <img alt="" aria-hidden="true" class="window-logo-watermark" data-csi-logo="true"/>
+  <div class="window-scroll-area">
+    <div class="container window-body">
+      <header class="panel-header events-intro stagger-item" style="--stagger:0;">
+        <p class="panel-eyebrow"><img alt="" aria-hidden="true" class="eyebrow-logo" data-csi-logo="true" height="18" width="18"/><span>04 // Chapter Highlights</span></p>
+        <h2 class="panel-title" id="title-events">Events &amp; Experiences</h2>
+        <p class="panel-lead">A look back at the ideas we brought to life, the people who made them happen, and what we're preparing next.</p>
+      </header>
+
+      <div class="events-layout stagger-item" style="--stagger:1;">
+        <article class="event-feature tech-card" data-tilt-card data-event-node="past">
+          <div class="event-topline">
+            <span class="event-kicker">Past event // 01</span>
+            <span class="event-status">Completed</span>
+          </div>
+          <h3 class="event-title">CSI ORIGIN 2026</h3>
+          <p class="event-subtitle">National-level 24-Hour FinTech Hackathon</p>
+          <p class="event-summary">A 24-hour build experience where student teams developed practical FinTech solutions, received mentor guidance and presented working prototypes to an industry evaluator.</p>
+          <div class="event-meta">
+            <span class="event-chip">28–29 August 2026</span>
+            <span class="event-chip">Kamraj Auditorium · VIT Chennai</span>
+            <span class="event-chip">FinTech</span>
+          </div>
+          <div class="event-highlights">
+            <div class="event-highlight"><strong data-count="349">349</strong><span>Participants at the final event</span></div>
+            <div class="event-highlight"><strong data-count="25" data-suffix="+">25+</strong><span>Institutions represented by external participants</span></div>
+            <div class="event-highlight"><strong data-count="10">10</strong><span>Finalist teams selected</span></div>
+            <div class="event-highlight"><strong>24 hrs</strong><span>Of building, mentoring and presenting</span></div>
+          </div>
+          <div class="event-winners">
+            <div class="winner-row"><span>Winner</span><strong>Kaizen Coders</strong></div>
+            <div class="winner-row"><span>Runner-up</span><strong>Aqua Nexus</strong></div>
+          </div>
+        </article>
+
+        <aside class="upcoming-card tech-card" data-tilt-card data-event-node="upcoming">
+          <div>
+            <div class="event-topline">
+              <span class="event-kicker">Up next</span>
+              <span class="event-status">Tentative</span>
+            </div>
+            <div class="upcoming-orbit" aria-hidden="true"><div class="orbit-core">CSI</div></div>
+            <h3 class="upcoming-title">Something is cooking.</h3>
+            <p class="upcoming-copy">Stay tuned. More details coming soon.</p>
+          </div>
+          <div class="upcoming-foot">JAN ’27 · STAY TUNED</div>
+        </aside>
+      </div>
+
+      <footer class="csi-unified-footer" aria-label="CSI VIT Chennai footer">
+  <span>Learn · Build · Collaborate</span>
+  <a class="footer-next-link" href="team.html">Next: Team →</a>
+</footer>
+    </div>
+  </div>
+</section>
+  </main>
+  <script src="assets/js/about.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+
+  <script src="assets/js/enhance.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/gh/Adityaraj-Gupta-JI/webcrawler-spider@main/webcrawler/webcrawler.bundle.js" defer></script>
+  <script src="assets/js/csi-crawler-init.js" defer></script>
+</body>
+</html>
